@@ -1,24 +1,33 @@
-from apps import Devore
+from apps import Devora
+
+app = Devora()
 
 
-app = Devore()
-
-@app.route('/home')
+@app.route("/home")
 def home(request,response):
-    response.text = "<h1> Welcome to home Page</h1>"
+    response.text = "Welcom to the Home Page"
 
 
-@app.route('/about')
-def home(request,response):
-    response.text = "<h1> Welcome to About Page</h1>"
-
-@app.route('/contact')
-def contact(request,response):
-    response.text = "<h1> Welcome to Contact Page</h1>"
+@app.route("/admin")
+def admin(request,response):
+    response.text = "Hi Welcome to the Admin Page"
 
 
-@app.route('hello/{name}')
+@app.route("/hello/{name}")
 def hello(request,response,name):
-    response.text = f'Hi {name}'
+    response.text = f"Hello {name}"
 
-    
+
+@app.route("/books")
+class Books:
+    def get(self,request,response):
+        response.text = "This is get books method"
+
+    def post(self,request,response):
+        response.text = "This is post request create books"
+
+"""
+"/home":home,
+"/admin":admin,
+"hello/{name}:hello
+"""

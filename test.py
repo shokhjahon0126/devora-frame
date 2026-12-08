@@ -1,5 +1,4 @@
-from parse import parse
+import inspect
+import os
 
-parse = parse("Hi my name is {name}","Hi my name is Shokhjahon")
-
-print(parse.named.get('name'))
+print(inspect.getfile(os)) # os modulining kompyuterdagi manzili chiqadi
